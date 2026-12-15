@@ -31,6 +31,7 @@ a{color:#1E4FD6;text-decoration:none}a:hover{color:#163BA3;text-decoration:under
 p{margin:0}
 .nav-link{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:#334155;text-decoration:none;transition:background-color .25s ease,color .25s ease}
 .nav-link:hover,.nav-link:focus-visible{background:#EAF0FD;color:#1E4FD6;text-decoration:none}
+.nav-dd{position:relative;display:flex}.nav-dd>.nav-link{gap:4px}.nav-dd .dd-chev{transition:transform .2s ease}.nav-dd:hover .dd-chev,.nav-dd.open .dd-chev,.nav-dd:focus-within .dd-chev{transform:rotate(180deg)}.nav-dd-menu{position:absolute;top:100%;left:0;padding-top:8px;min-width:260px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:60}.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu,.nav-dd.open .nav-dd-menu{opacity:1;visibility:visible;transform:none}.nav-dd-panel{background:#FFFFFF;border:1px solid #E3E8EF;border-radius:12px;box-shadow:0 12px 32px rgba(15,30,51,.12);padding:6px;display:flex;flex-direction:column}.nav-dd.suppress .nav-dd-menu{opacity:0;visibility:hidden}.dd-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;color:#0F1E33;text-decoration:none;white-space:nowrap}.dd-item:hover,.dd-item:focus-visible{background:#EAF0FD;color:#1E4FD6;text-decoration:none}.dd-item b{font-size:14px;font-weight:600}.dd-item small{font-size:12px;color:#556274;font-weight:400}@media (max-width: 760px){.nav-dd-menu{position:fixed;top:var(--dd-top,112px);left:12px;right:12px;min-width:0;padding-top:0}.dd-item{white-space:normal}}
 .lang-link{transition:background-color .25s ease,color .25s ease}.lang-link:hover{background:#FFFFFF;color:#0F1E33;text-decoration:none}
 :root{--accent:#1E4FD6}
 *{box-sizing:border-box}
@@ -64,7 +65,15 @@ img{max-width:100%}
 <div class="nav-links" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
 <a class="nav-link" href="#categories" data-go="categories">測試類別</a>
 <a class="nav-link" href="#about" data-go="about">關於我</a>
-<a class="nav-link" href="#experience" data-go="experience">工作經驗</a>
+<div class="nav-dd">
+<a class="nav-link" href="#experience" data-go="experience" aria-haspopup="true" aria-expanded="false">工作經驗<svg class="dd-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<div class="nav-dd-menu" role="menu"><div class="nav-dd-panel">
+<a class="dd-item" href="#job-darwin" data-go="job-darwin" role="menuitem"><b>達運精密工業股份有限公司</b><small>2010/06 – 2026/10・產品測試驗證研發副理</small></a>
+<a class="dd-item" href="#job-motech" data-go="job-motech" role="menuitem"><b>茂迪科技股份有限公司</b><small>2008/12 – 2010/04・製程品保專員</small></a>
+<a class="dd-item" href="#job-qisda" data-go="job-qisda" role="menuitem"><b>佳世達科技股份有限公司</b><small>2006/06 – 2008/06・生產製程技術資深專員</small></a>
+<a class="dd-item" href="#job-benq" data-go="job-benq" role="menuitem"><b>明基電通科技股份有限公司</b><small>2003/09 – 2005/09・生產製程技術工程師</small></a>
+</div></div>
+</div>
 <a class="nav-link" href="#story" data-go="story">自傳</a>
 <a class="nav-link" href="#certs" data-go="certs">資格認證</a>
 <a class="nav-link" href="#projects" data-go="projects">專案成就</a>
@@ -164,7 +173,7 @@ chinwha317@gmail.com</a>
 
 <div style="margin-top: 28px; padding-left: 24px; border-left: 2px solid #D5DEEC; display: flex; flex-direction: column; gap: 32px">
 
-<article style="display: flex; flex-direction: column; gap: 12px">
+<article id="job-darwin" style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
 <h3 style="margin: 0; font-size: 19px">產品測試驗證研發副理</h3>
 <span style="font-size: 13px; font-weight: 600; color: var(--accent); background: #EAF0FD; padding: 4px 10px; border-radius: 6px">2010/06 – 2026/10 · 16 年 5 個月</span>
@@ -249,7 +258,7 @@ chinwha317@gmail.com</a>
 </ul>
 </article>
 
-<article style="display: flex; flex-direction: column; gap: 10px; padding-top: 32px; border-top: 1px solid #DCE3EC">
+<article id="job-motech" style="display: flex; flex-direction: column; gap: 10px; padding-top: 32px; border-top: 1px solid #DCE3EC">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
 <h3 style="margin: 0; font-size: 18px">製程品保專員</h3>
 <span style="font-size: 13px; font-weight: 600; color: #334155; background: #F1F4F8; padding: 4px 10px; border-radius: 6px">2008/12 – 2010/04 · 1 年 5 個月</span>
@@ -264,7 +273,7 @@ chinwha317@gmail.com</a>
 </ul>
 </article>
 
-<article style="display: flex; flex-direction: column; gap: 10px; padding-top: 32px; border-top: 1px solid #DCE3EC">
+<article id="job-qisda" style="display: flex; flex-direction: column; gap: 10px; padding-top: 32px; border-top: 1px solid #DCE3EC">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
 <h3 style="margin: 0; font-size: 18px">生產製程技術資深專員</h3>
 <span style="font-size: 13px; font-weight: 600; color: #334155; background: #F1F4F8; padding: 4px 10px; border-radius: 6px">2006/06 – 2008/06 · 2 年 1 個月</span>
@@ -278,7 +287,7 @@ chinwha317@gmail.com</a>
 </ul>
 </article>
 
-<article style="display: flex; flex-direction: column; gap: 10px; padding-top: 32px; border-top: 1px solid #DCE3EC">
+<article id="job-benq" style="display: flex; flex-direction: column; gap: 10px; padding-top: 32px; border-top: 1px solid #DCE3EC">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
 <h3 style="margin: 0; font-size: 18px">生產製程技術工程師</h3>
 <span style="font-size: 13px; font-weight: 600; color: #334155; background: #F1F4F8; padding: 4px 10px; border-radius: 6px">2003/09 – 2005/09 · 2 年 1 個月</span>
@@ -531,6 +540,24 @@ chinwha317@gmail.com</a>
     e.preventDefault();
     goTo(a.getAttribute('data-go'));
   });
+  (function () {
+    var dd = document.querySelector('.nav-dd');
+    if (!dd) return;
+    var btn = dd.querySelector('.nav-link'), hdr = document.getElementById('site-header');
+    function setTop() { if (hdr) document.documentElement.style.setProperty('--dd-top', (hdr.getBoundingClientRect().bottom + 6) + 'px'); }
+    function close() { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (document.activeElement && dd.contains(document.activeElement)) document.activeElement.blur(); }
+    var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    btn.addEventListener('click', function (e) {
+      dd.classList.remove('suppress');
+      if (touch && !dd.classList.contains('open')) { e.preventDefault(); e.stopImmediatePropagation(); setTop(); dd.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    }, true);
+    dd.addEventListener('mouseenter', setTop);
+    dd.addEventListener('mouseleave', function () { dd.classList.remove('suppress'); });
+    dd.addEventListener('focusin', setTop);
+    dd.querySelectorAll('.dd-item').forEach(function (a) { a.addEventListener('click', function () { dd.classList.add('suppress'); setTimeout(close, 0); }); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
   var GC = 'chinwha317';
   var box = document.querySelector('.visit-counter');
   if (!GC) { if (box) box.style.display = 'none'; }
