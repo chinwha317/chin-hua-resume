@@ -63,7 +63,7 @@ img{max-width:100%}
 .cat-modal-x:hover{background:#E3E8EF}
 .cat-modal-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-right:40px}
 .cat-modal-ic{flex:none;width:42px;height:42px;border-radius:11px;background:#E0F2EF;display:flex;align-items:center;justify-content:center}
-.cat-modal-title{margin:0;font-size:20px;font-weight:700}
+.cat-modal-title{margin:0;font-size:20px;font-weight:700}.cat-modal-count{margin-left:auto;flex:none;font-size:12.5px;font-weight:600;color:#0B3B35;background:#E0F2EF;border:1px solid #BFE3DC;border-radius:999px;padding:4px 11px;white-space:nowrap}.cat-modal-count b{font-size:14px;color:#0F766E;margin-right:2px}.cat-pages{display:flex;gap:6px;margin-top:10px}.cat-pages button{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:8px 10px 10px;border:1px solid #E3E8EF;border-radius:10px;background:#F4F6F9;color:#556274;font:600 12.5px/1.3 Inter,'Noto Sans TC',system-ui,sans-serif;cursor:pointer;overflow:hidden;text-align:left}.cat-pages button span{flex:none;width:18px;height:18px;border-radius:5px;background:#E3E8EF;color:#556274;font-size:11px;display:inline-flex;align-items:center;justify-content:center}.cat-pages button.on{background:#0A1A2F;border-color:#0A1A2F;color:#CFFAFE}.cat-pages button.on span{background:#22D3EE;color:#0A1A2F}.cat-pages button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#22D3EE}.cat-pages button.on i{animation:catpg var(--page-ms,6000ms) linear forwards}@keyframes catpg{from{width:0}to{width:100%}}@media (max-width:560px){.cat-pages button{font-size:11px;padding:7px 6px 9px;gap:4px}.cat-pages button span{width:16px;height:16px}.cat-modal-head{flex-wrap:wrap}.cat-modal-count{margin-left:54px}}
 .cat-modal-stage{background:#050B16;border:1px solid #0A1A2F;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(34,211,238,.08)}
 .cat-modal-stage svg{display:block;width:100%;height:auto}
 .cat-modal-desc{margin:14px 2px 10px;font-size:14.5px;line-height:1.75;color:#334155}
@@ -562,7 +562,7 @@ chinwha317@gmail.com</a>
 })();
 </script>
 <script>
-/* Test category HUD animation modal */
+/* Test category HUD animation modal v2 */
 /* HUD-style samples (draft) */
 (function () {
   var C = '#22D3EE', CT = '#2DD4BF', AM = '#FBBF24', RD = '#FB7185', BL = '#60A5FA', DIM = 'rgba(34,211,238,.18)', TX = '#CFFAFE', MU = '#5B8BA3';
@@ -675,6 +675,7 @@ chinwha317@gmail.com</a>
           if (m === 'c') el.textContent = ((st - 1 + cnt) % tot + 1) + ' / ' + tot;
           else if (m === 't') { var sec = st + cnt; el.textContent = pad(Math.floor(sec / 60), 2) + ':' + pad(sec % 60, 2); }
           else if (m === 'r') el.textContent = pad((st + cnt) % 1000, 4);
+          else if (m === 'k') el.textContent = (st + cnt).toLocaleString('en-US');
           else el.textContent = pad(st + cnt, 3) + ' / ' + pad(tot, 3);
         } else if (a[0] === 'u') {
           var secs = Math.floor(+a[2] + t / 1000 * +a[1]);
@@ -738,8 +739,8 @@ chinwha317@gmail.com</a>
     '<rect x="48" y="68" width="126" height="72" rx="2" fill="' + C + '" opacity="0.05"><animate attributeName="opacity" values="0.03;0.03;0.3;0.3;0.03" keyTimes="' + PK + '" dur="6s" repeatCount="indefinite"/></rect>' +
     '<path d="M100 144 v10 h-14 h50 h-14 v-10" fill="none" stroke="' + C + '" stroke-width="1.4"/>' +
     '<circle cx="170" cy="138" r="3"><animate attributeName="fill" values="' + AM + ';' + AM + ';' + OK + ';' + OK + ';' + AM + '" keyTimes="' + PK + '" dur="6s" repeatCount="indefinite"/></circle>' +
-    '<text x="111" y="110" text-anchor="middle" ' + MONO + ' font-size="12" letter-spacing="2" fill="' + AM + '">STANDBY<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="' + PK + '" dur="6s" repeatCount="indefinite"/></text>' +
-    '<text x="111" y="110" text-anchor="middle" ' + MONO + ' font-size="12" letter-spacing="2" fill="' + OK + '" opacity="0">ON MODE<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="' + PK + '" dur="6s" repeatCount="indefinite"/></text>' +
+    '<text x="111" y="110" text-anchor="middle" ' + MONO + ' font-size="12" letter-spacing="2" fill="' + AM + '">STANDBY<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="' + PK + '" dur="6s" calcMode="discrete" repeatCount="indefinite"/></text>' +
+    '<text x="111" y="110" text-anchor="middle" ' + MONO + ' font-size="12" letter-spacing="2" fill="' + OK + '" opacity="0">ON MODE<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="' + PK + '" dur="6s" calcMode="discrete" repeatCount="indefinite"/></text>' +
     label(40, 176, 'POWER') +
     '<text x="40" y="200" ' + MONO + ' font-size="22" fill="' + TX + '" filter="url(#glow)"><tspan data-tick="p:6000:0,0.42;0.45,0.42;0.5,46.8;0.95,46.8;1,0.42:2">0.42</tspan><tspan font-size="11" fill="' + MU + '"> W</tspan></text>' +
     panel(210, 46, 246, 168) + label(220, 62, 'POWER TRACE') +
@@ -897,72 +898,355 @@ chinwha317@gmail.com</a>
     '<rect x="344" y="225" width="114" height="16" rx="3" fill="rgba(74,222,128,.12)" stroke="' + OK + '"/><text x="401" y="236" text-anchor="middle" fill="' + OK + '" letter-spacing="1">LIBRARY SYNCED<animate attributeName="opacity" values="1;0.45;1" dur="1.6s" repeatCount="indefinite"/></text></g>';
 })();
 
-/* Test category animation modal — draft v1 */
+/* v2: extra HUD pages + page lists */
 (function () {
-  var T = '#0F766E', TL = '#E0F2EF', TB = '#BFE3DC', N = '#0F1E33', B = '#1E4FD6', A = '#F59E0B', R = '#DC2626', G = '#94A3B8', BG = '#F4F6F9';
-  var LANG = (document.documentElement.lang || 'zh').slice(0, 2) === 'en' ? 'en' : 'zh';
+  var H = window.HUD_SVG, frame = window.HUD_frame;
+  var C = '#22D3EE', CT = '#2DD4BF', AM = '#FBBF24', RD = '#FB7185', BL = '#60A5FA', DIM = 'rgba(34,211,238,.18)', TX = '#CFFAFE', MU = '#5B8BA3', OK = '#4ADE80';
+  var MONO = "font-family=\"'JetBrains Mono','SFMono-Regular',Consolas,monospace\"";
+  function panel(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="rgba(5,11,22,.6)" stroke="' + DIM + '"/>'; }
+  function glowBox(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="rgba(34,211,238,.04)" stroke="' + C + '" stroke-width="1.5" filter="url(#glow)"/>'; }
+  function label(x, y, t, col, anchor) { return '<text x="' + x + '" y="' + y + '" ' + MONO + ' font-size="9" letter-spacing="1" fill="' + (col || MU) + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + t + '</text>'; }
+  function val(x, y, inner, size, col) { return '<text x="' + x + '" y="' + y + '" ' + MONO + ' font-size="' + (size || 12) + '" fill="' + (col || TX) + '">' + inner + '</text>'; }
+  function badge(text, col) { col = col || OK; return '<rect x="344" y="225" width="114" height="16" rx="3" fill="rgba(74,222,128,.12)" stroke="' + col + '"/><text x="401" y="236" text-anchor="middle" ' + MONO + ' font-size="9.5" fill="' + col + '" letter-spacing="1">' + text + '<animate attributeName="opacity" values="1;0.45;1" dur="1.6s" repeatCount="indefinite"/></text>'; }
+  function foot(items) { var x = 26, out = '<g ' + MONO + ' font-size="9.5">'; items.forEach(function (it) { out += '<text x="' + x + '" y="236" fill="' + MU + '">' + it[0] + '</text><text x="' + (x + it[0].length * 6.2 + 6) + '" y="236" fill="' + (it[2] || TX) + '"' + (it[3] ? ' data-tick="' + it[3] + '"' : '') + '>' + it[1] + '</text>'; x += it[0].length * 6.2 + it[1].length * 6.2 + 26; }); return out + '</g>'; }
+  function wave(x0, y0, x1, n) { var a = ''; for (var i = 0; i <= n; i++) a += (i ? ' L' : 'M') + (x0 + (x1 - x0) * i / n).toFixed(1) + ' ' + (y0 + (i % 2 ? -1 : 1) * 0).toFixed(1); return a; }
+  function sine(x0, x1, yc, amp, cycles, steps) { var d = ''; for (var i = 0; i <= steps; i++) { var x = x0 + (x1 - x0) * i / steps, y = yc - amp * Math.sin(i / steps * cycles * 2 * Math.PI); d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; }
+  function tv(x, y, w, h) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="rgba(34,211,238,.05)" stroke="' + C + '" stroke-width="1.6" filter="url(#glow)"/>' +
+      '<path d="M' + (x + w / 2 - 6) + ' ' + (y + h) + ' v10 h-18 h48 h-18 v-10" fill="none" stroke="' + C + '" stroke-width="1.3"/>';
+  }
+  function soundWaves(cx, cy, dir, begin) {
+    return [0, 1, 2].map(function (i) {
+      return '<path d="M' + cx + ' ' + cy + ' q' + (dir * 12) + ' 10 0 20" transform="translate(0 0)" fill="none" stroke="' + CT + '" stroke-width="1.8" opacity="0">' +
+        '<animateTransform attributeName="transform" type="translate" values="0 0;' + (dir * 18) + ' 10" dur="1.5s" begin="' + (begin + i * 0.5) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="' + (begin + i * 0.5) + 's" repeatCount="indefinite"/></path>';
+    }).join('');
+  }
 
+  /* ===== AUDIO ===== */
+  var audio1 = frame('AUDIO // BUILT-IN SPEAKERS', 'PLAYING') +
+    tv(30, 52, 196, 112) +
+    '<rect x="36" y="58" width="184" height="100" rx="2" fill="' + C + '" opacity="0.06"/>' +
+    '<g transform="translate(128 106)"><circle r="16" fill="none" stroke="' + C + '" stroke-width="1.4"/><path d="M-5 -8 L9 0 L-5 8z" fill="' + C + '"/></g>' +
+    '<rect x="44" y="164" width="26" height="6" rx="2" fill="' + CT + '"/><rect x="186" y="164" width="26" height="6" rx="2" fill="' + CT + '"/>' +
+    label(46, 186, 'L') + label(206, 186, 'R') +
+    soundWaves(48, 168, -1, 0) + soundWaves(208, 168, 1, 0.25) +
+    panel(240, 46, 216, 98) + label(250, 62, 'SPECTRUM') +
+    Array.apply(null, Array(16)).map(function (_, i) {
+      var x = 252 + i * 12.6, d = (0.5 + ((i * 7) % 5) * 0.11).toFixed(2), hi = [40, 52, 60, 64, 58, 50, 54, 46, 40, 44, 36, 30, 26, 20, 14, 10][i];
+      return '<rect x="' + x + '" width="8" rx="1" fill="' + (i < 5 ? CT : i < 11 ? C : BL) + '" y="' + (134 - hi) + '" height="' + hi + '">' +
+        '<animate attributeName="height" values="' + (hi * 0.3) + ';' + hi + ';' + (hi * 0.55) + ';' + (hi * 0.85) + ';' + (hi * 0.3) + '" dur="' + d + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="y" values="' + (134 - hi * 0.3) + ';' + (134 - hi) + ';' + (134 - hi * 0.55) + ';' + (134 - hi * 0.85) + ';' + (134 - hi * 0.3) + '" dur="' + d + 's" repeatCount="indefinite"/></rect>';
+    }).join('') +
+    panel(240, 152, 216, 62) +
+    label(250, 170, 'SPL @1m') + val(250, 196, '<tspan data-tick="r:84.8:87.2:1">86.0</tspan><tspan font-size="9" fill="' + MU + '"> dB</tspan>', 18) +
+    label(350, 170, 'Δ A/V') + val(350, 196, '<tspan data-tick="r:-14:14:0:s">+8</tspan><tspan font-size="9" fill="' + MU + '"> ms</tspan>', 18, AM) +
+    foot([['MODE', 'STEREO 2.0'], ['LIMIT', '±45 ms']]) + badge('SPEAKER OK');
+
+  var audio2 = frame('AUDIO // HEADPHONE OUT', 'ANALYZING') +
+    tv(30, 52, 150, 96) +
+    '<rect x="180" y="96" width="8" height="12" rx="2" fill="none" stroke="' + C + '" stroke-width="1.3"/>' + label(150, 120, '3.5mm', MU) +
+    '<path d="M188 102 C 215 102, 205 178, 232 178" fill="none" stroke="' + MU + '" stroke-width="2"/>' +
+    '<path d="M188 102 C 215 102, 205 178, 232 178" fill="none" stroke="' + CT + '" stroke-width="2" stroke-dasharray="4 8"><animate attributeName="stroke-dashoffset" values="24;0" dur="0.6s" repeatCount="indefinite"/></path>' +
+    '<g transform="translate(240 186)" filter="url(#glow)"><path d="M-2 -6 a22 22 0 0 1 44 0" fill="none" stroke="' + C + '" stroke-width="2.2"/>' +
+    '<rect x="-8" y="-8" width="12" height="20" rx="4" fill="rgba(34,211,238,.12)" stroke="' + C + '" stroke-width="1.6"/><rect x="36" y="-8" width="12" height="20" rx="4" fill="rgba(34,211,238,.12)" stroke="' + C + '" stroke-width="1.6"/></g>' +
+    panel(292, 46, 164, 84) + label(302, 62, 'SCOPE  1kHz') +
+    '<clipPath id="hsc"><rect x="296" y="66" width="156" height="60"/></clipPath>' +
+    '<g clip-path="url(#hsc)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-39 0" dur="0.6s" repeatCount="indefinite"/>' +
+    '<path d="' + sine(296, 491, 98, 22, 5, 200) + '" fill="none" stroke="' + C + '" stroke-width="1.8" filter="url(#glow)"/></g></g>' +
+    panel(292, 136, 164, 78) +
+    label(302, 152, 'THD+N') + val(302, 168, '<tspan data-tick="r:0.015:0.025:3">0.020</tspan><tspan font-size="8" fill="' + MU + '"> %</tspan>', 12) +
+    label(380, 152, 'SNR') + val(380, 168, '<tspan data-tick="r:91.2:92.8:1">92.0</tspan><tspan font-size="8" fill="' + MU + '"> dB</tspan>', 12) +
+    label(302, 190, 'FREQ RESP') + val(302, 206, '20Hz–20kHz', 10) +
+    label(380, 190, 'LEVEL') + val(380, 206, '<tspan data-tick="r:0.95:1.05:2">1.00</tspan><tspan font-size="8" fill="' + MU + '"> Vrms</tspan>', 12) +
+    foot([['LOAD', '32 Ω'], ['CHANNEL', 'L / R']]) + badge('ELEC. PASS');
+
+  var bits = '0110 1001 1100 0101 1010 0011 1110 0110 1001 0101 1101 0010';
+  var audio3 = frame('AUDIO // S/PDIF OPTICAL OUT', 'STREAMING') +
+    tv(30, 52, 140, 96) + label(40, 70, 'DUT REAR') +
+    '<rect x="152" y="112" width="14" height="10" rx="2" fill="none" stroke="' + RD + '" stroke-width="1.4"/>' + label(118, 140, 'OPTICAL', RD) +
+    '<path d="M166 117 H322" stroke="#3B1220" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M166 117 H322" stroke="' + RD + '" stroke-width="3" stroke-dasharray="6 10" filter="url(#glow)"><animate attributeName="stroke-dashoffset" values="32;0" dur="0.35s" repeatCount="indefinite"/></path>' +
+    '<rect x="322" y="88" width="130" height="58" rx="5" fill="rgba(34,211,238,.05)" stroke="' + C + '" stroke-width="1.5" filter="url(#glow)"/>' +
+    label(332, 104, 'AV RECEIVER') +
+    '<g ' + MONO + ' font-size="10"><text x="332" y="124" fill="' + OK + '">● LOCK</text><text x="392" y="124" fill="' + TX + '">5.1 CH</text></g>' +
+    [0, 1, 2, 3, 4, 5].map(function (i) { return '<rect x="' + (332 + i * 19) + '" y="132" width="13" height="6" rx="1" fill="' + CT + '"><animate attributeName="opacity" values="0.3;1;0.3" dur="' + (0.5 + i * 0.07).toFixed(2) + 's" repeatCount="indefinite"/></rect>'; }).join('') +
+    panel(30, 162, 426, 52) + label(40, 178, 'BITSTREAM') +
+    '<clipPath id="bsc"><rect x="34" y="184" width="418" height="24"/></clipPath>' +
+    '<g clip-path="url(#bsc)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-260 0" dur="4s" repeatCount="indefinite"/>' +
+    '<text x="40" y="201" ' + MONO + ' font-size="11" fill="' + CT + '" letter-spacing="1">' + bits + ' ' + bits + '</text></g></g>' +
+    foot([['FORMAT', 'PCM 48kHz / Dolby Digital'], ['ERR', '0', OK]]) + badge('S/PDIF OK');
+
+  /* ===== POWER ===== */
+  var cyc = 8, per = 0.9;
+  var power2 = frame('POWER // AC SEQUENTIAL ON/OFF', 'CYCLING') +
+    panel(26, 46, 430, 92) + label(36, 62, 'AC INPUT  110V / 60Hz') +
+    '<clipPath id="acc"><rect x="36" y="68" width="410" height="64"/></clipPath>' +
+    '<g clip-path="url(#acc)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-205 0" dur="' + (cyc * per / 2) + 's" repeatCount="indefinite"/>' +
+    Array.apply(null, Array(cyc)).map(function (_, i) {
+      var x = 36 + i * 102.5, on = [60, 40, 70, 30, 60, 40, 70, 30][i];
+      return '<path d="' + sine(x, x + on, 100, 22, on / 8, on * 2) + '" fill="none" stroke="' + C + '" stroke-width="1.5"/>' +
+        '<line x1="' + (x + on) + '" y1="100" x2="' + (x + 102.5) + '" y2="100" stroke="' + MU + '" stroke-width="1.2" stroke-dasharray="2 3"/>' +
+        '<text x="' + (x + on / 2) + '" y="76" text-anchor="middle" ' + MONO + ' font-size="8" fill="' + OK + '">ON</text>' +
+        '<text x="' + (x + on + (102.5 - on) / 2) + '" y="76" text-anchor="middle" ' + MONO + ' font-size="8" fill="' + RD + '">OFF ' + [3, 1, 5, 2, 3, 1, 5, 2][i] + 's</text>';
+    }).join('') + '</g></g>' +
+    tv(30, 150, 100, 52) +
+    '<rect x="34" y="154" width="92" height="44" rx="2" fill="' + C + '" opacity="0.3"><animate attributeName="opacity" values="0.3;0.3;0.02;0.02" keyTimes="0;0.55;0.55;1" calcMode="discrete" dur="' + per + 's" repeatCount="indefinite"/></rect>' +
+    panel(150, 146, 306, 68) +
+    label(160, 162, 'CYCLE') + val(160, 186, '<tspan data-tick="n:900:126:0:r">0126</tspan><tspan font-size="9" fill="' + MU + '"> / 1000</tspan>', 16) +
+    label(270, 162, 'BOOT TIME') + val(270, 186, '<tspan data-tick="r:6.2:6.9:1">6.5</tspan><tspan font-size="9" fill="' + MU + '"> s</tspan>', 16) +
+    label(370, 162, 'FAIL') + val(370, 186, '0', 16, OK) +
+    label(160, 206, 'CHECK  POWER-ON · IMAGE · LAST INPUT MEMORY', MU) +
+    foot([['OFF TIME', 'RANDOM 1–5 s'], ['SEQ', 'AC ON → BOOT → AC OFF']]) + badge('ALL BOOT OK');
+
+  var power3 = frame('POWER // RIPPLE &amp; NOISE', 'PROBING') +
+    panel(26, 46, 300, 168) + label(36, 62, 'OSCILLOSCOPE  20MHz BW') +
+    Array.apply(null, Array(9)).map(function (_, i) { return '<line x1="' + (36 + i * 35) + '" y1="70" x2="' + (36 + i * 35) + '" y2="206" stroke="' + DIM + '" stroke-width="0.8"/>'; }).join('') +
+    Array.apply(null, Array(5)).map(function (_, i) { return '<line x1="36" y1="' + (70 + i * 34) + '" x2="316" y2="' + (70 + i * 34) + '" stroke="' + DIM + '" stroke-width="0.8"/>'; }).join('') +
+    '<line x1="36" y1="110" x2="316" y2="110" stroke="' + AM + '" stroke-width="0.8" stroke-dasharray="3 3"/><line x1="36" y1="166" x2="316" y2="166" stroke="' + AM + '" stroke-width="0.8" stroke-dasharray="3 3"/>' +
+    '<text x="312" y="106" text-anchor="end" ' + MONO + ' font-size="8" fill="' + AM + '">+50mV</text><text x="312" y="178" text-anchor="end" ' + MONO + ' font-size="8" fill="' + AM + '">−50mV</text>' +
+    '<clipPath id="rsc"><rect x="36" y="70" width="280" height="136"/></clipPath>' +
+    '<g clip-path="url(#rsc)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-70 0" dur="0.9s" repeatCount="indefinite"/>' +
+    '<path d="' + (function () { var d = '', x; for (var i = 0; i <= 350; i++) { x = 36 + i; var y = 138 - 16 * Math.sin(i / 70 * 2 * Math.PI) - (i % 35 < 2 ? 18 : 0) + (i % 7 === 3 ? 4 : 0) - (i % 11 === 5 ? 3 : 0); d += (i ? ' L' : 'M') + x + ' ' + y.toFixed(1); } return d; })() + '" fill="none" stroke="' + C + '" stroke-width="1.5" filter="url(#glow)"/></g></g>' +
+    panel(336, 46, 120, 168) + label(346, 62, 'RAIL') +
+    '<g ' + MONO + ' font-size="14">' +
+    ['+12V', '+5V', '+3.3V'].map(function (r, i) {
+      var b = (i / 3).toFixed(3), e = ((i + 1) / 3).toFixed(3);
+      var vals = i === 0 ? '1;1;0;0' : '0;0;1;1;0;0', kt = i === 0 ? '0;' + e + ';' + e + ';1' : '0;' + b + ';' + b + ';' + e + ';' + e + ';1';
+      return '<text x="346" y="84" fill="' + CT + '" opacity="' + (i ? 0 : 1) + '">' + r + '<animate attributeName="opacity" values="' + vals + '" keyTimes="' + kt + '" dur="6s" repeatCount="indefinite"/></text>';
+    }).join('') + '</g>' +
+    label(346, 112, 'RIPPLE Vp-p') + val(346, 132, '<tspan data-tick="r:34:46:0">38</tspan><tspan font-size="9" fill="' + MU + '"> mV</tspan>', 16, AM) +
+    label(346, 158, 'LIMIT') + val(346, 176, '≤100 mV', 11) +
+    label(346, 198, 'MARGIN') + val(346, 210, '<tspan data-tick="r:54:66:0">62</tspan> %', 10, OK) +
+    foot([['LOAD', 'FULL'], ['PROBE', '×1 · SPRING TIP']]) + badge('RIPPLE PASS');
+
+  /* ===== MECHANICAL ===== */
+  var mech2 = frame('MECHANICAL // IPXX DUST &amp; WATER', 'EXPOSING') +
+    glowBox(26, 46, 206, 168) + label(36, 62, 'WATER JET  IPX5') +
+    '<path d="M100 72 h50 v10 h-50z" fill="none" stroke="' + C + '" stroke-width="1.4"/><path d="M125 82 v6" stroke="' + C + '" stroke-width="2"/>' +
+    Array.apply(null, Array(9)).map(function (_, i) {
+      var x = 92 + i * 8.2, dx = (x - 125) * 1.2;
+      return '<line x1="125" y1="90" x2="' + (125 + dx * 0.25).toFixed(1) + '" y2="98" stroke="' + BL + '" stroke-width="2" stroke-linecap="round" opacity="0.9">' +
+        '<animate attributeName="x1" values="125;' + (125 + dx).toFixed(1) + '" dur="0.6s" begin="' + (i * 0.07).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="y1" values="90;150" dur="0.6s" begin="' + (i * 0.07).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="x2" values="' + (125 + dx * 0.1).toFixed(1) + ';' + (125 + dx * 1.1).toFixed(1) + '" dur="0.6s" begin="' + (i * 0.07).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="y2" values="96;160" dur="0.6s" begin="' + (i * 0.07).toFixed(2) + 's" repeatCount="indefinite"/></line>';
+    }).join('') +
+    '<rect x="70" y="156" width="110" height="36" rx="3" fill="rgba(34,211,238,.08)" stroke="' + C + '" stroke-width="1.5"/>' + label(125, 178, 'DUT', C, 'middle') +
+    label(36, 206, '12.5 L/min · 3 m') +
+    panel(242, 46, 214, 168) + label(252, 62, 'DUST CHAMBER  IP6X') +
+    '<rect x="262" y="74" width="174" height="120" rx="3" fill="none" stroke="' + DIM + '"/>' +
+    '<rect x="312" y="136" width="74" height="30" rx="3" fill="rgba(34,211,238,.08)" stroke="' + C + '" stroke-width="1.4"/>' + label(349, 155, 'DUT', C, 'middle') +
+    Array.apply(null, Array(26)).map(function (_, i) {
+      var x = 274 + (i * 37) % 150, y = 84 + (i * 53) % 100, dx = ((i % 5) - 2) * 5, dy = ((i % 3) - 1) * 8;
+      return '<circle cx="' + x + '" cy="' + y + '" r="' + (1 + (i % 3) * 0.6) + '" fill="' + AM + '" opacity="0.75">' +
+        '<animateTransform attributeName="transform" type="translate" values="0 0;' + dx + ' ' + dy + ';0 0" dur="' + (1.6 + (i % 4) * 0.4) + 's" repeatCount="indefinite"/></circle>';
+    }).join('') +
+    label(252, 206, 'TALC · 8 h · −2 kPa') +
+    foot([['RATING', 'IP65'], ['TIME', '03:00', AM, 'n:1000:0:0:t']]) + badge('NO INGRESS');
+
+  var mech3 = frame('MECHANICAL // KEY DURABILITY', 'PRESSING') +
+    glowBox(26, 46, 196, 168) + label(36, 62, 'ACTUATOR') +
+    '<rect x="96" y="70" width="56" height="20" rx="3" fill="none" stroke="' + MU + '" stroke-width="1.4"/>' +
+    '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 34;0 0" keyTimes="0;0.45;1" dur="0.7s" repeatCount="indefinite"/>' +
+    '<rect x="118" y="90" width="12" height="44" fill="rgba(34,211,238,.15)" stroke="' + C + '" stroke-width="1.4"/><rect x="112" y="134" width="24" height="8" rx="2" fill="' + C + '"/></g>' +
+    '<rect x="56" y="176" width="136" height="18" rx="3" fill="rgba(34,211,238,.05)" stroke="' + C + '" stroke-width="1.4"/>' +
+    '<rect x="112" y="168" width="24" height="10" rx="2" fill="none" stroke="' + AM + '" stroke-width="1.6"><animate attributeName="y" values="168;172;168" keyTimes="0;0.45;1" dur="0.7s" repeatCount="indefinite"/></rect>' +
+    label(124, 208, 'POWER KEY', MU, 'middle') +
+    panel(232, 46, 224, 96) + label(242, 62, 'FORCE (N)') +
+    '<clipPath id="kfc"><rect x="236" y="68" width="216" height="70"/></clipPath>' +
+    '<g clip-path="url(#kfc)"><g><animateTransform attributeName="transform" type="translate" values="0 0;-54 0" dur="0.7s" repeatCount="indefinite"/>' +
+    '<polyline points="' + Array.apply(null, Array(7)).map(function (_, i) { var x = 236 + i * 54; return x + ',130 ' + (x + 14) + ',130 ' + (x + 22) + ',84 ' + (x + 28) + ',92 ' + (x + 34) + ',130'; }).join(' ') + '" fill="none" stroke="' + CT + '" stroke-width="1.8" filter="url(#glow)"/></g></g>' +
+    panel(232, 150, 224, 64) +
+    label(242, 166, 'CYCLES') + val(242, 192, '<tspan data-tick="n:700:12480:0:k">12,480</tspan><tspan font-size="9" fill="' + MU + '"> / 50,000</tspan>', 15) +
+    label(372, 166, 'PEAK') + val(372, 192, '<tspan data-tick="r:2.4:2.7:2">2.55</tspan><tspan font-size="9" fill="' + MU + '"> N</tspan>', 15, AM) +
+    foot([['RATE', '1.4 Hz'], ['RESPONSE', 'OK', OK]]) + badge('KEY OK');
+
+  /* ===== SW / FW ===== */
+  var menu = ['PICTURE', 'SOUND', 'INPUT', 'SETUP', 'NETWORK', 'INFO'];
+  var sw1 = frame('SW/FW // OSD MENU', 'NAVIGATING') +
+    tv(26, 46, 250, 150) +
+    '<rect x="36" y="56" width="104" height="130" rx="3" fill="rgba(5,11,22,.8)" stroke="' + DIM + '"/>' +
+    '<rect x="38" y="60" width="100" height="18" rx="2" fill="' + C + '" opacity="0.22"><animateTransform attributeName="transform" type="translate" calcMode="discrete" values="0 0;0 20;0 40;0 60;0 80;0 100" dur="6s" repeatCount="indefinite"/></rect>' +
+    menu.map(function (m, i) { return '<text x="46" y="' + (73 + i * 20) + '" ' + MONO + ' font-size="10" fill="' + TX + '">' + m + '</text>'; }).join('') +
+    '<rect x="148" y="56" width="118" height="130" rx="3" fill="rgba(5,11,22,.8)" stroke="' + DIM + '"/>' +
+    [['BRIGHTNESS', 0], ['CONTRAST', 1], ['SHARPNESS', 2]].map(function (s) {
+      var y = 76 + s[1] * 34;
+      return label(156, y, s[0]) + '<rect x="156" y="' + (y + 6) + '" width="100" height="5" rx="2" fill="' + DIM + '"/>' +
+        '<rect x="156" y="' + (y + 6) + '" height="5" rx="2" fill="' + CT + '" width="50"><animate attributeName="width" values="20;90;50;20" dur="' + (2.4 + s[1] * 0.6) + 's" repeatCount="indefinite"/></rect>';
+    }).join('') +
+    label(156, 178, 'LANG  EN / 中文') +
+    panel(286, 46, 170, 168) + label(296, 62, 'CHECKLIST') +
+    menu.map(function (m, i) {
+      var k = (i / 6).toFixed(3), k2 = ((i + 0.6) / 6).toFixed(3), y = 84 + i * 21;
+      return '<text x="296" y="' + y + '" ' + MONO + ' font-size="10" fill="' + TX + '">' + m + '</text>' +
+        '<text x="446" y="' + y + '" text-anchor="end" ' + MONO + ' font-size="10" fill="' + OK + '" opacity="0">✓<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;' + k + ';' + k2 + ';1" dur="6s" repeatCount="indefinite"/></text>';
+    }).join('') +
+    foot([['ITEMS', '1 / 6', AM, 'n:1000:1:6:c'], ['KEYPAD', 'REMOTE · FRONT KEYS']]) + badge('OSD PASS');
+
+  var ports = [['HDMI', '4K60 HDR', 'PASS'], ['DP', '1440p144', 'PASS'], ['DVI', '1080p60', 'PASS'], ['USB-C', 'DP-ALT · PD', 'PASS'], ['SDI', '3G-SDI 1080p', 'PASS'], ['USB', 'MEDIA PLAY', 'PASS'], ['RS232', 'TX 0x01 · ACK', 'PASS'], ['RS485', 'ADDR 01', 'PASS'], ['LAN', '1 Gbps', 'PASS']];
+  var np = ports.length, D = 0.62 * np;
+  var sw2 = frame('SW/FW // I/O PORT TEST', 'TESTING') +
+    glowBox(26, 46, 160, 168) + label(36, 62, 'REAR PANEL') +
+    ports.map(function (p, i) {
+      var c = i % 3, r = Math.floor(i / 3), x = 36 + c * 50, y = 76 + r * 44, b = (i / np).toFixed(3), e = ((i + 0.9) / np).toFixed(3);
+      return '<rect x="' + x + '" y="' + y + '" width="44" height="30" rx="3" fill="rgba(34,211,238,.05)" stroke="' + DIM + '"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="44" height="30" rx="3" fill="none" stroke="' + AM + '" stroke-width="1.6" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;' + b + ';' + b + ';' + e + ';' + e + ';1" dur="' + D + 's" repeatCount="indefinite"/></rect>' +
+        '<text x="' + (x + 22) + '" y="' + (y + 18) + '" text-anchor="middle" ' + MONO + ' font-size="8.5" fill="' + TX + '">' + p[0] + '</text>';
+    }).join('') +
+    panel(196, 46, 260, 168) + label(206, 62, 'PORT') + label(290, 62, 'CONDITION') + label(446, 62, 'RESULT', MU, 'end') +
+    ports.map(function (p, i) {
+      var y = 80 + i * 15, k = ((i + 0.5) / np).toFixed(3);
+      return '<text x="206" y="' + y + '" ' + MONO + ' font-size="9.5" fill="' + TX + '">' + p[0] + '</text>' +
+        '<text x="290" y="' + y + '" ' + MONO + ' font-size="9.5" fill="' + CT + '">' + p[1] + '</text>' +
+        '<text x="446" y="' + y + '" text-anchor="end" ' + MONO + ' font-size="9.5" fill="' + OK + '" opacity="0">' + p[2] + '<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;' + k + ';' + k + ';1" dur="' + D + 's" repeatCount="indefinite"/></text>';
+    }).join('') +
+    foot([['PORTS', '1 / 9', AM, 'n:620:1:9:c'], ['FAIL', '0', OK]]) + badge('I/O PASS');
+
+  /* ===== ENVIRONMENTAL ===== */
+  var tcs = [['TC1', 'SoC', 74, 88, 62], ['TC2', 'PMIC', 128, 110, 58], ['TC3', 'LED DRV', 92, 150, 55], ['TC4', 'BACKLIGHT', 170, 80, 52], ['TC5', 'CAP C12', 182, 150, 47], ['TC6', 'ENCLOSURE', 60, 186, 39]];
+  var env2 = frame('ENVIRONMENTAL // THERMOCOUPLE TEMP RISE', 'LOGGING') +
+    glowBox(26, 46, 196, 168) + label(36, 62, 'DUT MAIN BOARD') +
+    '<rect x="44" y="70" width="160" height="128" rx="3" fill="none" stroke="' + DIM + '"/>' +
+    '<rect x="62" y="78" width="26" height="22" rx="2" fill="none" stroke="' + C + '" stroke-width="1.2"/><rect x="118" y="100" width="20" height="18" rx="2" fill="none" stroke="' + C + '" stroke-width="1.2"/>' +
+    '<rect x="80" y="140" width="28" height="16" rx="2" fill="none" stroke="' + C + '" stroke-width="1.2"/><rect x="160" y="72" width="32" height="14" rx="2" fill="none" stroke="' + C + '" stroke-width="1.2"/><circle cx="182" cy="150" r="7" fill="none" stroke="' + C + '" stroke-width="1.2"/>' +
+    tcs.map(function (t, i) {
+      var col = i === 0 ? RD : AM;
+      return '<path d="M' + t[2] + ' ' + t[3] + ' L' + (t[2] + 6) + ' ' + (t[3] - 6) + '" stroke="' + col + '" stroke-width="1.2"/>' +
+        '<circle cx="' + t[2] + '" cy="' + t[3] + '" r="3.2" fill="' + col + '"><animate attributeName="r" values="2.6;4;2.6" dur="1.2s" begin="' + (i * 0.2) + 's" repeatCount="indefinite"/></circle>' +
+        '<text x="' + (t[2] + 8) + '" y="' + (t[3] - 7) + '" ' + MONO + ' font-size="7.5" fill="' + col + '">' + t[0] + '</text>';
+    }).join('') +
+    panel(232, 46, 224, 168) + label(242, 62, 'CH') + label(278, 62, 'POINT') + label(372, 62, 'TEMP') + label(446, 62, 'LIMIT', MU, 'end') +
+    tcs.map(function (t, i) {
+      var y = 82 + i * 18, lim = [95, 85, 90, 80, 105, 60][i];
+      return '<text x="242" y="' + y + '" ' + MONO + ' font-size="9.5" fill="' + (i === 0 ? RD : AM) + '">' + t[0] + '</text>' +
+        '<text x="278" y="' + y + '" ' + MONO + ' font-size="9.5" fill="' + TX + '">' + t[1] + '</text>' +
+        '<text x="372" y="' + y + '" ' + MONO + ' font-size="9.5" fill="' + TX + '" data-tick="p:6000:0,25;0.7,' + t[4] + ';1,' + t[4] + ':1">25.0</text>' +
+        '<text x="446" y="' + y + '" text-anchor="end" ' + MONO + ' font-size="9.5" fill="' + MU + '">' + lim + '</text>';
+    }).join('') +
+    '<rect x="242" y="194" width="204" height="5" rx="2" fill="' + DIM + '"/><rect x="242" y="194" height="5" rx="2" fill="' + C + '" width="0"><animate attributeName="width" values="0;204;204" keyTimes="0;0.7;1" dur="6s" repeatCount="indefinite"/></rect>' +
+    label(242, 210, 'STABILIZING → STEADY STATE') +
+    foot([['AMBIENT', '25 °C'], ['MAX ΔT', '<tspan data-tick="p:6000:0,0;0.7,37;1,37:1">0.0</tspan> K', AM]]) + badge('WITHIN SPEC');
+
+  var env3 = frame('ENVIRONMENTAL // SOLAR RADIATION', 'IRRADIATING') +
+    panel(26, 46, 260, 168) + label(36, 62, 'SOLAR SIMULATOR') +
+    '<rect x="66" y="68" width="180" height="16" rx="3" fill="rgba(251,191,36,.15)" stroke="' + AM + '" stroke-width="1.4" filter="url(#glow)"/>' +
+    [0, 1, 2, 3, 4].map(function (i) { return '<circle cx="' + (84 + i * 36) + '" cy="76" r="4" fill="' + AM + '"><animate attributeName="opacity" values="0.6;1;0.6" dur="1.2s" begin="' + (i * 0.15) + 's" repeatCount="indefinite"/></circle>'; }).join('') +
+    Array.apply(null, Array(10)).map(function (_, i) {
+      var x = 76 + i * 18;
+      return '<line x1="' + x + '" y1="88" x2="' + (x - 6) + '" y2="100" stroke="' + AM + '" stroke-width="1.6" stroke-linecap="round" opacity="0">' +
+        '<animateTransform attributeName="transform" type="translate" values="0 0;-14 56" dur="1.1s" begin="' + ((i % 5) * 0.2).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0;1;0" dur="1.1s" begin="' + ((i % 5) * 0.2).toFixed(1) + 's" repeatCount="indefinite"/></line>';
+    }).join('') +
+    '<rect x="80" y="160" width="150" height="34" rx="3" stroke="' + C + '" stroke-width="1.6" fill="rgba(251,113,133,.08)"><animate attributeName="fill" values="rgba(34,211,238,.06);rgba(251,113,133,.22);rgba(251,113,133,.22)" keyTimes="0;0.7;1" dur="6s" repeatCount="indefinite"/></rect>' +
+    label(155, 181, 'OUTDOOR DISPLAY', C, 'middle') +
+    '<path d="M155 194 v10" stroke="' + C + '" stroke-width="1.4"/>' +
+    panel(296, 46, 160, 168) +
+    label(306, 62, 'IRRADIANCE') + val(306, 84, '<tspan data-tick="r:1110:1130:0">1120</tspan><tspan font-size="9" fill="' + MU + '"> W/m²</tspan>', 17, AM) +
+    label(306, 106, 'PANEL SURFACE') + val(306, 126, '<tspan data-tick="p:6000:0,25;0.7,71;1,71:1:s">+25.0</tspan><tspan font-size="9" fill="' + MU + '"> °C</tspan>', 15) +
+    label(306, 148, 'BLACK MURA / CLEARING') + val(306, 166, 'NONE', 11, OK) +
+    label(306, 188, 'CYCLE  24 h') + '<rect x="306" y="196" width="140" height="5" rx="2" fill="' + DIM + '"/><rect x="306" y="196" height="5" rx="2" fill="' + AM + '" width="0"><animate attributeName="width" values="0;140" dur="6s" repeatCount="indefinite"/></rect>' +
+    foot([['STD', 'MIL-STD-810H 505.7'], ['SPECTRUM', 'UV · VIS · IR']]) + badge('DISPLAY OK');
+
+  window.HUD_PAGES = {
+    audio: [{ zh: '內建喇叭', en: 'Speakers', svg: audio1 }, { zh: '耳機輸出', en: 'Headphone', svg: audio2 }, { zh: 'S/PDIF 光纖', en: 'S/PDIF optical', svg: audio3 }],
+    power: [{ zh: '待機／開機功耗', en: 'Power draw', svg: H.power }, { zh: 'AC Sequential On/Off', en: 'AC sequential on/off', svg: power2 }],
+    optical: [{ svg: H.optical.replace('OPTICAL // 9-POINT UNIFORMITY', 'OPTICAL // CA-410 9-POINT UNIFORMITY') }],
+    mech: [{ zh: '壁掛與落摔', en: 'Wall-mount & drop', svg: H.mech }, { zh: 'IPXX 防塵防水', en: 'IPXX dust & water', svg: mech2 }, { zh: '按鍵耐久性', en: 'Key durability', svg: mech3 }],
+    sw: [{ zh: 'OSD 菜單', en: 'OSD menu', svg: sw1 }, { zh: 'I/O 端子', en: 'I/O ports', svg: sw2 }, { zh: '指令與韌體更新', en: 'Console & FW update', svg: H.sw }],
+    compat: [{ svg: H.compat }],
+    picture: [{ svg: H.picture }],
+    env: [{ zh: '溫度循環', en: 'Thermal cycling', svg: H.env }, { zh: '熱電偶溫升', en: 'Thermocouple rise', svg: env2 }, { zh: '日照輻射模擬', en: 'Solar radiation', svg: env3 }],
+    stress: [{ svg: H.stress }],
+    lesson: [{ svg: H.lesson }]
+  };
+})();
+
+/* Test category modal v2: counts + multi-page auto rotation */
+(function () {
+  var LANG = (document.documentElement.lang || 'zh').slice(0, 2) === 'en' ? 'en' : 'zh';
+  var PAGE_MS = 6000;
   var INFO = {
     zh: {
-      audio: ['聲音', '確認喇叭輸出與影音表現，例如影音是否同步、最大音壓是否符合規格。', ['影音同步', '最大音壓']],
-      power: ['電源', '量測待機與開機模式下的功耗，確認是否符合節能標章與各國能效法規。', ['待機與開機模式功耗', '台灣節能標章', 'US EPA', 'EU Ecodesign / 能源標示']],
-      optical: ['光學', '用色彩亮度計在面板上逐點量測，確認亮度、均勻度與色彩表現。', ['亮度', '均勻度', '對比', '色溫', 'Gamma', '色域', '可視角', '反應時間']],
-      mech: ['機構', '驗證壁掛承重、結構共振與落摔後，產品外觀與功能是否正常。', ['壁掛強度', '聲音共振', '裸機落摔']],
-      sw: ['軟／韌體', '逐項驗證 OSD 與各控制介面、網路連線等軟韌體功能。', ['OSD', 'RS232/RS485', 'LAN', 'Wi-Fi', 'BT', 'Touch']],
-      compat: ['相容性', '接上各種外部裝置與訊號源，確認都能正常辨識與顯示。', ['USB 隨身碟', 'MicroSD', '藍光機／機上盒', '遊戲機／顯示卡', 'HDMI/DVI/DP/SDI/USB-C']],
-      picture: ['畫面品質', '用測試圖樣檢查各訊號與解析度下的畫面表現，找出顯示異常。', ['測試圖樣檢查', '灰階與 Gamma', '各訊號源畫面']],
-      env: ['環境可靠度', '把產品放進溫濕度箱，在高低溫與溫度循環下確認功能與壽命。', ['HTO/LTO', 'THT', 'HTS/LTS', 'TCT/TST', '高空低壓', 'MTBF Demo Test']],
-      stress: ['壓力測試', '長時間反覆開關機等高負載操作，找出偶發性的當機與異常。', ['反覆開關機', '長時間運作', '偶發問題重現']],
-      lesson: ['Lesson Learnt', '把客訴與量產回饋的問題轉成新的 Test Case，目前累積 68 條。', ['客訴回饋', '量產問題', '根因分析', '新增測項']]
+      audio: ['聲音', 19, '驗證電視／顯示器的內建喇叭、耳機輸出與 S/PDIF 光纖輸出，確認影音同步、音壓與音訊電子特性。', ['影音同步', '最大音壓', '音訊電子特性']],
+      power: ['電源', 14, '量測待機與開機模式功耗，並驗證 AC 反覆上下電時的開機穩定度。', ['待機與開機模式功耗', 'AC Sequential On/Off Test']],
+      optical: ['光學', 16, '用 Konica Minolta CA-410 色彩分析儀在面板上逐點量測，確認亮度、均勻度與色彩表現。', ['亮度', '均勻度', '對比', '色溫', 'Gamma', '色域', '可視角', '反應時間']],
+      mech: ['機構', 12, '驗證壁掛承重、落摔、防塵防水與按鍵耐久性，確認產品外觀與功能都正常。', ['壁掛強度', '聲音共振', '裸機落摔', 'IPXX 防塵防水測試', '按鍵耐久性']],
+      sw: ['軟／韌體', 35, '逐項驗證 OSD 菜單、各 I/O 端子、網路與無線連線等軟韌體功能。', ['OSD', 'RS232/RS485', 'LAN', 'Wi-Fi', 'BT', 'Touch']],
+      compat: ['相容性', 6, '接上各種外部裝置與訊號源，確認都能正常辨識與顯示。', ['USB 隨身碟', 'MicroSD', '藍光機／機上盒', '遊戲機／顯示卡', 'HDMI/DVI/DP/SDI/USB-C']],
+      picture: ['畫面品質', 7, '用測試圖樣檢查各訊號與解析度下的畫面表現，找出顯示異常。', ['測試圖樣檢查', '灰階與 Gamma', '各訊號源畫面']],
+      env: ['環境可靠度', 18, '把產品放進溫濕度箱做高低溫與溫度循環，並量測熱電偶溫升、模擬日照輻射。', ['HTO/LTO', 'THT', 'HTS/LTS', 'TCT/TST', '高空低壓', 'MTBF Demo Test', '熱電偶溫升量測', '日照輻射模擬測試']],
+      stress: ['壓力測試', 5, '長時間反覆開關機等高負載操作，找出偶發性的當機與異常。', ['反覆開關機', '長時間運作', '偶發問題重現']],
+      lesson: ['Lesson Learnt', 68, '把客訴與量產回饋的問題轉成新的 Test Case，持續擴充案例庫。', ['客訴回饋', '量產問題', '根因分析', '新增測項']]
     },
     en: {
-      audio: ['Audio', 'Verifies speaker output and A/V behavior, such as lip-sync and maximum sound pressure level.', ['A/V sync', 'Max. SPL']],
-      power: ['Power', 'Measures power draw in standby and on modes against energy labels and efficiency regulations.', ['Standby / on-mode power', 'Taiwan Energy Label', 'U.S. EPA ENERGY STAR', 'EU Ecodesign / Energy Labelling']],
-      optical: ['Optical', 'Point-by-point measurement across the panel with a colorimeter to check luminance and color.', ['Luminance', 'Uniformity', 'Contrast', 'Color temperature', 'Gamma', 'Color gamut', 'Viewing angle', 'Response time']],
-      mech: ['Mechanical', 'Checks wall-mount load, structural resonance and drop survival.', ['Wall-mount strength', 'Acoustic resonance', 'Unpackaged drop']],
-      sw: ['SW / FW', 'Verifies OSD, control interfaces and network connectivity item by item.', ['OSD', 'RS232/RS485', 'LAN', 'Wi-Fi', 'BT', 'Touch']],
-      compat: ['Compatibility', 'Connects a wide range of devices and sources to confirm they are detected and displayed correctly.', ['USB drives', 'MicroSD', 'Blu-ray / set-top boxes', 'Game consoles / GPUs', 'HDMI/DVI/DP/SDI/USB-C']],
-      picture: ['Picture Quality', 'Uses test patterns across signals and resolutions to catch display anomalies.', ['Test patterns', 'Grayscale & gamma', 'Per-source checks']],
-      env: ['Environmental Reliability', 'Runs the product in climate chambers through hot, cold and cycling conditions.', ['HTO/LTO', 'THT', 'HTS/LTS', 'TCT/TST', 'Low pressure (altitude)', 'MTBF demo test']],
-      stress: ['Stress Testing', 'Long-duration, repeated power cycling and heavy use to surface intermittent failures.', ['Power cycling', 'Long-run operation', 'Intermittent issue reproduction']],
-      lesson: ['Lessons Learned', 'Turns customer complaints and mass-production issues into new test cases — 68 so far.', ['Customer feedback', 'Production issues', 'Root cause', 'New test cases']]
+      audio: ['Audio', 19, 'Verifies a TV or display’s built-in speakers, headphone output and S/PDIF optical output, including A/V sync, sound pressure and audio electrical characteristics.', ['A/V sync', 'Max. SPL', 'Audio electrical characteristics']],
+      power: ['Power', 14, 'Measures standby and on-mode power, and verifies boot stability under repeated AC power cycling.', ['Standby / on-mode power', 'AC sequential on/off test']],
+      optical: ['Optical', 16, 'Point-by-point panel measurement with a Konica Minolta CA-410 color analyzer to check luminance, uniformity and color.', ['Luminance', 'Uniformity', 'Contrast', 'Color temperature', 'Gamma', 'Color gamut', 'Viewing angle', 'Response time']],
+      mech: ['Mechanical', 12, 'Checks wall-mount load, drops, dust and water ingress, and key durability to confirm appearance and function hold up.', ['Wall-mount strength', 'Acoustic resonance', 'Unpackaged drop', 'IPXX dust & water', 'Key durability']],
+      sw: ['SW / FW', 35, 'Verifies the OSD menu, every I/O port, and wired and wireless connectivity item by item.', ['OSD', 'RS232/RS485', 'LAN', 'Wi-Fi', 'BT', 'Touch']],
+      compat: ['Compatibility', 6, 'Connects a wide range of devices and sources to confirm they are detected and displayed correctly.', ['USB drives', 'MicroSD', 'Blu-ray / set-top boxes', 'Game consoles / GPUs', 'HDMI/DVI/DP/SDI/USB-C']],
+      picture: ['Picture Quality', 7, 'Uses test patterns across signals and resolutions to catch display anomalies.', ['Test patterns', 'Grayscale & gamma', 'Per-source checks']],
+      env: ['Environmental Reliability', 18, 'Runs the product through hot, cold and cycling conditions in climate chambers, plus thermocouple temperature-rise and solar radiation tests.', ['HTO/LTO', 'THT', 'HTS/LTS', 'TCT/TST', 'Low pressure (altitude)', 'MTBF demo test', 'Thermocouple temperature rise', 'Solar radiation simulation']],
+      stress: ['Stress Testing', 5, 'Long-duration, repeated power cycling and heavy use to surface intermittent failures.', ['Power cycling', 'Long-run operation', 'Intermittent issue reproduction']],
+      lesson: ['Lessons Learned', 68, 'Turns customer complaints and mass-production issues into new test cases, steadily growing the library.', ['Customer feedback', 'Production issues', 'Root cause', 'New test cases']]
     }
   };
-
   var KEYS = ['audio', 'power', 'optical', 'mech', 'sw', 'compat', 'picture', 'env', 'stress', 'lesson'];
   var cards = document.querySelectorAll('.cat-grid > div');
-  if (!cards.length) return;
+  if (!cards.length || !window.HUD_PAGES) return;
 
   var ov = document.createElement('div');
   ov.className = 'cat-modal';
   ov.setAttribute('role', 'dialog');
   ov.setAttribute('aria-modal', 'true');
   ov.innerHTML = '<div class="cat-modal-card" tabindex="-1"><button type="button" class="cat-modal-x" aria-label="' + (LANG === 'en' ? 'Close' : '關閉') + '">&times;</button>' +
-    '<div class="cat-modal-head"><span class="cat-modal-ic"></span><h3 class="cat-modal-title"></h3></div>' +
-    '<div class="cat-modal-stage"></div><p class="cat-modal-desc"></p><div class="cat-modal-tags"></div></div>';
+    '<div class="cat-modal-head"><span class="cat-modal-ic"></span><h3 class="cat-modal-title"></h3><span class="cat-modal-count"></span></div>' +
+    '<div class="cat-modal-stage"></div><div class="cat-pages" role="tablist"></div><p class="cat-modal-desc"></p><div class="cat-modal-tags"></div></div>';
   document.body.appendChild(ov);
-  var card = ov.querySelector('.cat-modal-card'), lastFocus = null, timer = null;
+  var card = ov.querySelector('.cat-modal-card'), stage = ov.querySelector('.cat-modal-stage'), bar = ov.querySelector('.cat-pages');
+  var lastFocus = null, ticker = null, rot = null, cur = { k: null, i: 0 };
+  var FF = 'font-family="Inter, \'Noto Sans TC\', system-ui, sans-serif"';
 
-  function open(i) {
-    var k = KEYS[i], info = INFO[LANG][k];
+  function show(i) {
+    var pages = window.HUD_PAGES[cur.k];
+    cur.i = (i + pages.length) % pages.length;
+    stage.innerHTML = '<svg viewBox="0 0 480 270" role="img" aria-label="' + INFO[LANG][cur.k][0] + '" ' + FF + '>' + pages[cur.i].svg + '</svg>';
+    if (ticker) clearInterval(ticker);
+    ticker = window.HUD_startTickers(stage);
+    bar.querySelectorAll('button').forEach(function (b, j) {
+      b.classList.toggle('on', j === cur.i);
+      b.setAttribute('aria-selected', j === cur.i ? 'true' : 'false');
+      var f = b.querySelector('i'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    });
+    if (rot) clearTimeout(rot);
+    if (pages.length > 1) rot = setTimeout(function () { show(cur.i + 1); }, PAGE_MS);
+  }
+  function open(idx) {
+    var k = KEYS[idx], info = INFO[LANG][k], pages = window.HUD_PAGES[k];
     lastFocus = document.activeElement;
-    ov.querySelector('.cat-modal-ic').innerHTML = cards[i].querySelector('svg').outerHTML;
+    cur.k = k;
+    ov.querySelector('.cat-modal-ic').innerHTML = cards[idx].querySelector('svg').outerHTML;
     ov.querySelector('.cat-modal-title').textContent = info[0];
-    ov.querySelector('.cat-modal-desc').textContent = info[1];
-    ov.querySelector('.cat-modal-tags').innerHTML = '<em>' + (LANG === 'en' ? 'Examples' : '測項舉例') + '</em>' + info[2].map(function (t) { return '<span>' + t + '</span>'; }).join('') + '<i>' + (LANG === 'en' ? 'and more' : '…等') + '</i>';
-    var stage = ov.querySelector('.cat-modal-stage');
-    stage.innerHTML = '<svg viewBox="0 0 480 270" role="img" aria-label="' + info[0] + '" font-family="Inter, \'Noto Sans TC\', system-ui, sans-serif">' + window.HUD_SVG[k] + '</svg>';
-    if (timer) clearInterval(timer);
-    timer = window.HUD_startTickers(stage);
+    ov.querySelector('.cat-modal-count').innerHTML = LANG === 'en' ? '<b>' + info[1] + '</b> test cases' : '<b>' + info[1] + '</b> 項 Test Case';
+    ov.querySelector('.cat-modal-desc').textContent = info[2];
+    ov.querySelector('.cat-modal-tags').innerHTML = '<em>' + (LANG === 'en' ? 'Examples' : '測項舉例') + '</em>' + info[3].map(function (t) { return '<span>' + t + '</span>'; }).join('') + '<i>' + (LANG === 'en' ? 'and more' : '…等') + '</i>';
+    bar.innerHTML = pages.length > 1 ? pages.map(function (p, j) {
+      return '<button type="button" role="tab" style="--page-ms:' + PAGE_MS + 'ms"><span>' + (j + 1) + '</span>' + p[LANG] + '<i></i></button>';
+    }).join('') : '';
+    bar.style.display = pages.length > 1 ? '' : 'none';
+    bar.querySelectorAll('button').forEach(function (b, j) { b.addEventListener('click', function () { show(j); }); });
+    show(0);
     ov.classList.add('show');
     document.documentElement.style.overflow = 'hidden';
     setTimeout(function () { card.focus(); }, 50);
   }
   function close() {
     ov.classList.remove('show');
-    if (timer) { clearInterval(timer); timer = null; }
+    if (ticker) { clearInterval(ticker); ticker = null; }
+    if (rot) { clearTimeout(rot); rot = null; }
     document.documentElement.style.overflow = '';
-    setTimeout(function () { if (!ov.classList.contains('show')) ov.querySelector('.cat-modal-stage').innerHTML = ''; }, 250);
+    setTimeout(function () { if (!ov.classList.contains('show')) stage.innerHTML = ''; }, 250);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   cards.forEach(function (c, i) {
@@ -973,7 +1257,13 @@ chinwha317@gmail.com</a>
   });
   ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
   ov.querySelector('.cat-modal-x').addEventListener('click', close);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('show')) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!ov.classList.contains('show')) return;
+    if (e.key === 'Escape') close();
+    var n = window.HUD_PAGES[cur.k].length;
+    if (n > 1 && e.key === 'ArrowRight') show(cur.i + 1);
+    if (n > 1 && e.key === 'ArrowLeft') show(cur.i - 1);
+  });
 })();
 </script>
 </body>
